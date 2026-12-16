@@ -3,26 +3,31 @@
 module Kubik
   # Callable from ActiveAdmin form blocks (`form do |f|` / `f.inputs`).
   module TemplatableAdminFormInput
-    def kubik_content_template_form_input(form)
-      return unless Kubik::ContentResourceAdmin.model_templatable?(form.object.class)
+    def self.content_template_form?(record)
+      return false unless Kubik::ContentResourceAdmin.model_templatable?(record.class)
 
-      if form.object.persisted?
-        kubik_content_template_status_display(form)
-        return
-      end
-
-      form.input :content_template,
-                 label: "Content template",
-                 hint: "Choose now if this is an admin-only starter for duplication. Cannot be changed after save."
+      record.content_template?
     end
 
-    def kubik_content_template_status_display(form)
+    def kubik_content_template_form?(record)
+      self.class.content_template_form?(record)
+    end
+
+    def kubik_content_template_form_banner(record)
+      return unless kubik_content_template_form?(record)
+
+      text_node helpers.render(
+        partial: "kubik_templatable/admin/content_template_form_banner",
+        locals: { record: record }
+      )
+    end
+
+    def kubik_content_template_form_input(form)
+      return unless Kubik::ContentResourceAdmin.model_templatable?(form.object.class)
+      return if form.object.persisted?
       return unless form.object.content_template?
 
-      form.input :content_template,
-                 as: :boolean,
-                 input_html: { disabled: true },
-                 hint: "Set at creation. Use Duplicate on the show page to create a publishable copy."
+      form.input :content_template, as: :hidden, input_html: { value: true }
     end
   end
 end

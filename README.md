@@ -69,16 +69,18 @@ Nothing runs until the table has a **`content_template` column** — see [Featur
 ActiveAdmin.register Page do
   include Kubik::ContentResourceAdminSupport # from kubik_metatagable
 
-  kubik_templatable_admin   # permit_params, filter, "Templates" scope — no-op if column missing
+  kubik_templatable_admin   # scopes, "Create a new template", permit_params, filter — no-op if column missing
 
   # ... your existing permit_params, index, etc.
 
   form do |f|
+    kubik_content_template_form_banner(f.object)
+
     tabs do
       tab "Config" do
         f.inputs do
           kubik_content_template_form_input(f)
-          f.input :slug
+          f.input :slug unless kubik_content_template_form?(f.object)
         end
       end
     end
@@ -87,11 +89,13 @@ ActiveAdmin.register Page do
 end
 ```
 
-**Create flow:** `kubik_content_template_form_input` shows the checkbox only on **new** records. After save, the flag is **locked** (model validation + update params stripped). Existing templates show a read-only indicator on edit.
+**Index:** default **All** scope excludes templates; **Templates** lists only `content_template` rows. **Create a new template** (index action) opens the new form with the flag preset.
+
+**Create flow:** use **Create a new template** (or `?content_template=true` on the new URL). `kubik_content_template_form_banner` and a hidden `content_template` field apply; wrap publish fields and slug with `unless kubik_content_template_form?(f.object)`. After save, the flag is **locked** (model validation + update params stripped). Existing templates show a read-only indicator on edit.
 
 **Duplicate flow:** **Duplicate** (POST) on **show** for templates creates a normal record (`content_template: false`), resets publish state, uniquifies title/name via `" (copy)"`, clears slug for FriendlyId, and redirects to **edit**.
 
-To turn live content into a template, duplicate or recreate as a new record with **Content template** checked — you cannot promote an existing row.
+You cannot turn live content into a template after save — create a new template and duplicate from it instead.
 
 ### 3. Templates cannot be published
 

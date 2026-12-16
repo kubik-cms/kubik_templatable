@@ -12,15 +12,38 @@ module Kubik
       send(:permit_params, :content_template)
       filter :content_template
 
+      scope :all, ->(rel) { rel.not_content_templates }, label: "All", default: true
       scope :content_templates, ->(rel) { rel.content_templates }, label: "Templates"
 
       controller do
+        helper_method :kubik_content_template_form?
+
+        def kubik_content_template_form?(record = nil)
+          record ||= resource
+          Kubik::TemplatableAdminFormInput.content_template_form?(record)
+        end
+
+        def build_new_resource
+          super.tap do |resource|
+            next unless resource.class.kubik_content_template_supported?
+
+            if ActiveModel::Type::Boolean.new.cast(params[:content_template])
+              resource.content_template = true
+            end
+          end
+        end
+
         before_action only: :update do
           param_key = active_admin_config.model_name.param_key
           params[param_key]&.delete(:content_template)
           params[param_key]&.delete("content_template")
         end
       end
+
+      action_item :new_content_template, only: :index do
+        link_to "Create a new template", new_resource_path(content_template: true)
+      end
     end
+
   end
 end

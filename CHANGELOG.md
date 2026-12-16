@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 (2025-12-16)
+
+- Index **All** scope excludes content templates by default; **Templates** is a separate scope.
+- **Create a new template** index action opens the new form with `content_template` set (banner, hidden field).
+- Template forms: banner at top via `kubik_content_template_form_banner`; publish/slug fields left to the host app (`kubik_content_template_form?`).
+- Removed optional template checkbox from the regular new-record flow (use the dedicated action).
+
 ## 0.1.0 (2025-12-16)
 
 - Initial release: `Kubik::Templatable`, `Kubik::ContentDuplicator`, ActiveAdmin DSL and duplicate action.

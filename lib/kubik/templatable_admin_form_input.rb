@@ -10,7 +10,7 @@ module Kubik
     end
 
     def kubik_content_template_form?(record)
-      self.class.content_template_form?(record)
+      Kubik::TemplatableAdminFormInput.content_template_form?(record)
     end
 
     def kubik_content_template_form_banner(record)

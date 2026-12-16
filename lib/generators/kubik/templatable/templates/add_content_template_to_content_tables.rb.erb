@@ -1,0 +1,11 @@
+class AddContentTemplateToContentTables < ActiveRecord::Migration<%= migration_version %>
+  TABLES = %i[pages news_articles distilleries venues].freeze
+
+  def change
+    TABLES.each do |table|
+      next unless table_exists?(table)
+
+      add_column table, :content_template, :boolean, default: false, null: false
+    end
+  end
+end

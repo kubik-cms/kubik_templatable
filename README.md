@@ -74,10 +74,8 @@ ActiveAdmin.register Page do
   # ... your existing permit_params, index, etc.
 
   form do |f|
-    kubik_content_template_form_banner(f.object)
-
-    tabs do
-      tab "Config" do
+    kubik_templatable_tabs f.object do
+      tab "Details" do
         f.inputs do
           kubik_content_template_form_input(f)
           f.input :slug unless kubik_content_template_form?(f.object)
@@ -91,7 +89,7 @@ end
 
 **Index:** default **All** scope excludes templates; **Templates** lists only `content_template` rows. **Create a new template** (index action) opens the new form with the flag preset.
 
-**Create flow:** use **Create a new template** (or `?content_template=true` on the new URL). `kubik_content_template_form_banner` and a hidden `content_template` field apply; wrap publish fields and slug with `unless kubik_content_template_form?(f.object)`. After save, the flag is **locked** (model validation + update params stripped). Existing templates show a read-only indicator on edit.
+**Create flow:** use **Create a new template** (or `?content_template=true` on the new URL). Use `kubik_templatable_tabs f.object do` instead of `tabs do` so the template callout sits once above the `.tabs` panel (sibling in the form, not inside it — jQuery UI tab init otherwise moves it below the strip). Not `.flash`. A hidden `content_template` field applies on create. Wrap publish fields and slug with `unless kubik_content_template_form?(f.object)`. Import `kubik_templatable/content_template_form_banner` in your ActiveAdmin stylesheet. After save, the flag is **locked** (model validation + update params stripped).
 
 **Duplicate flow:** **Duplicate** (POST) on **show** for templates creates a normal record (`content_template: false`), resets publish state, uniquifies title/name via `" (copy)"`, clears slug for FriendlyId, and redirects to **edit**.
 

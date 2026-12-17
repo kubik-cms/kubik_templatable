@@ -1,0 +1,29 @@
+// In-form callout — never use `.flash` (Kubik AA theme fixes flashes to the viewport).
+#active_admin_content form.formtastic .kubik-content-template-form-banner {
+  display: block;
+  position: static;
+  inset: auto;
+  // Match Kubik form fieldset horizontal inset (forms.scss: margin 0.9rem 1rem).
+  margin: 0.9rem 1rem 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--kubik-interface-radius-100, 4px);
+  background-color: var(--kubik-interface-color-brand-400, #469cff);
+  border: 0;
+  color: var(--kubik-interface-color-white, #fff);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  opacity: 1;
+  transition: none;
+
+  strong {
+    color: inherit;
+  }
+}
+
+// Older partials mistakenly reused flash classes; neutralize Kubik flash positioning.
+.logged_in .kubik-content-template-form-banner.flash {
+  position: static;
+  inset: auto;
+  opacity: 1;
+  transition: none;
+}

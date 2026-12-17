@@ -19,7 +19,7 @@ Gem::Specification.new do |spec|
     files = `git ls-files -z 2>/dev/null`.split("\x0")
     if files.empty?
       Dir.glob("{lib}/**/*", File::FNM_DOTMATCH).select { |f| File.file?(f) } +
-        %w[README.md CHANGELOG.md LICENSE kubik_templatable.gemspec Rakefile docs/PUBLISHING.md app/views]
+        %w[README.md CHANGELOG.md LICENSE kubik_templatable.gemspec Rakefile docs/PUBLISHING.md app/views app/assets]
     else
       files.reject { |f| f.match(%r{\A(?:test|spec)/}) }
     end

@@ -90,7 +90,7 @@ module Kubik
       upload = @source.public_send(association_name)
       return if upload.blank? || upload.kubik_media_upload_id.blank?
 
-      target.public_send(association_name).create!(kubik_media_upload_id: upload.kubik_media_upload_id)
+      target.public_send(:"create_#{association_name}!", kubik_media_upload_id: upload.kubik_media_upload_id)
     end
 
     def copy_many_uploads(target, association_name)
@@ -124,7 +124,7 @@ module Kubik
         upload = source_meta.public_send(name)
         next if upload.blank? || upload.kubik_media_upload_id.blank?
 
-        target_meta.public_send(name).create!(kubik_media_upload_id: upload.kubik_media_upload_id)
+        target_meta.public_send(:"create_#{name}!", kubik_media_upload_id: upload.kubik_media_upload_id)
       end
     end
 

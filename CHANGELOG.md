@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1 (2025-12-17)
+
+- Fix ActiveAdmin **All** scope (block scope; works with kubik_publishable index scopes).
+- Fix update param stripping: use `active_admin_config.param_key` (ActiveAdmin::Resource).
+- Fix `ContentDuplicator` has_one uploads: use `create_<association>!` when the target has no row yet.
+- `kubik_templatable_tabs` renders the template banner above `.tabs` (jQuery UI tab init safe).
+- Ship banner SCSS via engine assets; banner partial no longer uses `.flash` classes.
+- Template admin: hide publish/unpublish on templates; relabel edit/destroy on show; **Duplicate** on index.
+- Register `ActiveAdminForm` and ResourceDSL helpers in `to_prepare` (reload-safe).
+
 ## 0.2.0 (2025-12-16)
 
 - Index **All** scope excludes content templates by default; **Templates** is a separate scope.

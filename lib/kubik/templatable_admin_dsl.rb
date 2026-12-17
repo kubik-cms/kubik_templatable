@@ -12,7 +12,9 @@ module Kubik
       send(:permit_params, :content_template)
       filter :content_template
 
-      scope :all, ->(rel) { rel.not_content_templates }, label: "All", default: true
+      scope "All", default: true do |relation|
+        relation.not_content_templates
+      end
       scope :content_templates, ->(rel) { rel.content_templates }, label: "Templates"
 
       controller do
@@ -34,7 +36,7 @@ module Kubik
         end
 
         before_action only: :update do
-          param_key = active_admin_config.model_name.param_key
+          param_key = active_admin_config.param_key
           params[param_key]&.delete(:content_template)
           params[param_key]&.delete("content_template")
         end
@@ -45,5 +47,16 @@ module Kubik
       end
     end
 
+    def kubik_content_template_form_banner(record)
+      return unless Kubik::TemplatableAdminFormInput.content_template_form?(record)
+
+      render partial: "kubik_templatable/admin/content_template_form_banner", locals: { record: record }
+    end
+
+    alias kubik_content_template_tab_banner kubik_content_template_form_banner
+
+    def kubik_content_template_form?(record)
+      Kubik::TemplatableAdminFormInput.content_template_form?(record)
+    end
   end
 end

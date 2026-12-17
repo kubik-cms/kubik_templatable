@@ -22,6 +22,16 @@ module Kubik
       )
     end
 
+    alias kubik_content_template_tab_banner kubik_content_template_form_banner
+
+    # Prefer over `tabs` + per-tab banners: one callout above the `.tabs` panel.
+    # The banner is a form sibling, not a child of `.tabs`, so Active Admin jQuery UI
+    # tab init does not move it below the tab strip.
+    def kubik_templatable_tabs(record, &block)
+      kubik_content_template_form_banner(record)
+      insert_tag(ActiveAdmin::Views::Tabs, &block)
+    end
+
     def kubik_content_template_form_input(form)
       return unless Kubik::ContentResourceAdmin.model_templatable?(form.object.class)
       return if form.object.persisted?
